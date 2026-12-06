@@ -43,6 +43,7 @@ BACK_SUGGEST = "← К предложке"
 OLDER, NEWER = "← Старее", "Новее →"
 AGREE = "Согласен / согласна"
 SURPRISE = "На ваш вкус"
+WISHES_SPAM_NOTICE = "<b>За спам в пожеланиях исключают из мероприятия.</b>"
 RETRY = "Повторить отправку"
 CHECK_JOIN_BUTTON = "Участвовать в проверке"
 EVENT_ACTIONS = {"Принять участие": "join", CHECK_JOIN_BUTTON: "join",
@@ -323,7 +324,7 @@ def build_dispatcher(storage, target_chat, admins, membership_chat):
         elif action == "edit":
             await begin(state, Draft.text, action, event_id=event_id)
             await screen(message, "<b>Изменение пожеланий</b>\n\n"
-                         "Напиши новые пожелания одним сообщением.", (BACK_EVENT,))
+                         f"Напиши новые пожелания одним сообщением.\n\n{WISHES_SPAM_NOTICE}", (BACK_EVENT,))
         else:
             await begin(state, Draft.confirm, action, event_id=event_id)
             await screen(message, "<b>Отменить участие?</b>\n\nОрганизаторы получат уведомление.",
@@ -339,7 +340,7 @@ def build_dispatcher(storage, target_chat, admins, membership_chat):
         await state.set_state(Draft.text)
         await screen(
             message, "🎁 <b>2 из 3 · Пожелания</b>\n\nНапиши, какой подарок тебя порадует. "
-            "Если хочется сюрприза, выбери «На ваш вкус».", (SURPRISE,), (BACK_EVENT,),
+            f"Если хочется сюрприза, выбери «На ваш вкус».\n\n{WISHES_SPAM_NOTICE}", (SURPRISE,), (BACK_EVENT,),
         )
 
     @private.message(F.text.in_({*NEWS_ACTIONS, OLDER, NEWER}))
